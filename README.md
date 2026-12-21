@@ -106,6 +106,11 @@ The numeric version format is `XYZ` for `X.Y.Z` (for example `302` = 3.0.2).
 
 ### Changelog
 
+#### v3.0.4
+
+- Redirected the version check and update URLs to the
+  `KarazhanSucks/Realmlister-v3` repository.
+
 #### v3.0.3
 
 - Fixed auto account login occasionally dropping the first character of the
