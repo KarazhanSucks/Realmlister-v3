@@ -55,7 +55,7 @@ namespace WoW_Realmlister_v3.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("https://raw.githubusercontent.com/Asandru/Realmlister-v3/master/VERSION.txt")]
+        [global::System.Configuration.DefaultSettingValueAttribute("https://raw.githubusercontent.com/KarazhanSucks/Realmlister-v3/master/VERSION.txt")]
         public string version_url {
             get {
                 return ((string)(this["version_url"]));
@@ -64,7 +64,7 @@ namespace WoW_Realmlister_v3.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("https://github.com/Asandru/Realmlister-v3/releases")]
+        [global::System.Configuration.DefaultSettingValueAttribute("https://github.com/KarazhanSucks/Realmlister-v3/releases")]
         public string update_url {
             get {
                 return ((string)(this["update_url"]));
