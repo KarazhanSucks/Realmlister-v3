@@ -279,9 +279,11 @@ namespace WoW_Realmlister_v3
             {
                 if (Settings.Default.clear_cache)
                 {
-                    string MainDirectory = WoWExePathDataList[listBox1.SelectedItem.ToString()].Replace("Wow.exe", "");
-                    if (Directory.Exists(MainDirectory + "\\Cache"))
-                        Directory.Delete(MainDirectory + "\\Cache", true);
+                    string exePath = WoWExePathDataList[listBox1.SelectedItem.ToString()];
+                    string MainDirectory = Path.GetDirectoryName(exePath);
+                    string cacheDirectory = Path.Combine(MainDirectory, "Cache");
+                    if (Directory.Exists(cacheDirectory))
+                        Directory.Delete(cacheDirectory, true);
                 }
 
                 Process process = Process.Start(WoWExePathDataList[listBox1.SelectedItem.ToString()]);
@@ -342,7 +344,7 @@ namespace WoW_Realmlister_v3
                     }
                 }).Start();
             }
-            catch { MessageBox.Show("Invalid Wow.exe not found"); }
+            catch { MessageBox.Show("Invalid WoW client executable not found"); }
 
             this.WindowState = FormWindowState.Minimized;
         }

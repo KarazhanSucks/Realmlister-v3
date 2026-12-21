@@ -137,7 +137,7 @@
             this.textBox4.ReadOnly = false;
             this.textBox4.Size = new System.Drawing.Size(193, 28);
             this.textBox4.TabIndex = 9;
-            this.textBox4.Text = "Search wow.exe";
+            this.textBox4.Text = "Search client .exe";
             this.textBox4.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.textBox4.Transparent = false;
             this.textBox4.UseSystemPasswordChar = false;
@@ -207,7 +207,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(69, 20);
             this.label4.TabIndex = 5;
-            this.label4.Text = "Wow.exe";
+            this.label4.Text = "Client.exe";
             // 
             // label3
             // 

@@ -53,7 +53,7 @@ namespace WoW_Realmlister_v3
         private void pictureBox2_Click(object sender, EventArgs e)
         {
             OpenFileDialog opdf = new OpenFileDialog();
-            opdf.Filter = "Wow (.exe)|Wow.exe";
+            opdf.Filter = "WoW Client (*.exe)|*.exe|All files (*.*)|*.*";
             if (opdf.ShowDialog() == DialogResult.OK)
                 textBox4.Text = opdf.FileName.ToString();
         }

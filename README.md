@@ -15,9 +15,92 @@ along with this program; If not, visit [GNU Website](http://www.gnu.org/licenses
 
 =====================
 
-### WoW Realmlister-v3
+### WoW Realmlister v3
 
-This programs allows you to populate and dominate a list with realmlists for World of Warcraft (supported versions <= 4.3.4 Cata)
+A Windows desktop utility for managing multiple World of Warcraft private-server
+realmlists and launching the game client with one click. Supported client
+versions: <= 4.3.4 (Cataclysm).
+
+### Features
+
+- Save any number of realms, each with its own realmlist address, `realmlist.wtf`
+  path and game client executable path.
+- Add, edit and delete realms from a simple list.
+- One-click **Let's Play**: writes `Set realmlist <address>` to the selected
+  realm's `realmlist.wtf` and starts the configured game client.
+- Optional **Clear cache**: deletes the `Cache` folder next to the configured
+  client executable before launching.
+- Optional **Auto account login**: stores accounts (passwords Base64-encoded in
+  `wrs_config.xml`) and types the selected account's credentials into the game
+  login screen after launch.
+- Update check against the version published in `VERSION.txt`.
+
+### Client executable names
+
+The client executable is configured per realm (`wPath` in `wrs_config.xml`) and
+is **not** limited to `Wow.exe`. Any client executable can be selected in the
+UI (the file picker accepts `*.exe`), for example `Wow.exe`, `WowClient64.exe`,
+`Waystone.exe`, etc. The `Cache` folder is resolved from the directory of the
+configured executable, so cache clearing works regardless of the executable's
+name.
+
+### Configuration
+
+Realm and account data is stored in `wrs_config.xml`, created next to the
+application on first run:
+
+```xml
+<ServerInfo>
+  <Realm>
+    <Name>My Localhost Server</Name>
+    <Realmlist>127.0.0.1</Realmlist>
+    <rPath>C:\wow\realmlist.wtf</rPath>
+    <wPath>C:\wow\Wow.exe</wPath>
+  </Realm>
+  <Account>
+    <Username>Test</Username>
+    <Password>VGVzdA==</Password>
+  </Account>
+</ServerInfo>
+```
+
+### Building
+
+Requirements:
+
+- Visual Studio 2013+ (or MSBuild 12+), or the .NET SDK (`dotnet build`)
+- .NET Framework 4.5
+
+From Visual Studio, open `WoW Realmlister v3.sln` and build as usual. From the
+command line with the .NET SDK:
+
+```bat
+dotnet build "WoW Realmlister v3.sln"
+```
+
+If the .NET Framework 4.5 targeting pack (Developer Pack) is not installed, the
+build fails with `MSB3644`. Either install the .NET Framework 4.5 Developer
+Pack, or build against the installed .NET Framework runtime assemblies:
+
+```bat
+dotnet build "WoW Realmlister v3.sln" -p:FrameworkPathOverride="C:\Windows\Microsoft.NET\Framework64\v4.0.30319"
+```
+
+The output executable is placed in `WoW Realmlister v3\bin\Debug\` (or
+`bin\Release\` for Release builds).
+
+### Versioning
+
+The application version is stored in three places and must be kept in sync:
+
+- `VERSION.txt` (`Version = <number>`, checked by the in-app update checker)
+- `app_version` in `WoW Realmlister v3\App.config` /
+  `WoW Realmlister v3\Properties\Settings.settings` (and its generated
+  `Settings.Designer.cs`)
+- `AssemblyVersion` / `AssemblyFileVersion` in
+  `WoW Realmlister v3\Properties\AssemblyInfo.cs`
+
+The numeric version format is `XYZ` for `X.Y.Z` (for example `302` = 3.0.2).
 
 ### Website
 
