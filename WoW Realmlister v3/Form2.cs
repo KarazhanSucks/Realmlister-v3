@@ -15,18 +15,20 @@ namespace WoW_Realmlister_v3
 {
     public partial class Form2 : Form
     {
-        public Form2(string name, string realmlist, string rpath, string wpath)
+        public Form2(string name, string realmlist, string rpath, string wpath, string args)
         {
             InitializeComponent();
             textBox1.Text = name;
             textBox2.Text = realmlist;
             textBox3.Text = rpath;
             textBox4.Text = wpath;
+            textBox5.Text = args;
 
             this.name = name;
             this.realmlist = realmlist;
             this.rpath = rpath;
             this.wpath = wpath;
+            this.args = args;
 
             button3.Visible = true;
         }
@@ -68,7 +70,8 @@ namespace WoW_Realmlister_v3
                     XElement Realm = new XElement("Realm", new XElement("Name", textBox1.Text),
                         new XElement("Realmlist", textBox2.Text),
                         new XElement("rPath", textBox3.Text),
-                        new XElement("wPath", textBox4.Text));
+                        new XElement("wPath", textBox4.Text),
+                        new XElement("Args", textBox5.Text.Trim()));
                     doc.Root.Add(Realm);
                     doc.Save(Settings.Default["xml_filename"].ToString());
                 }
@@ -84,7 +87,8 @@ namespace WoW_Realmlister_v3
                     XElement Realm = new XElement("Realm", new XElement("Name", textBox1.Text),
                         new XElement("Realmlist", textBox2.Text),
                         new XElement("rPath", textBox3.Text),
-                        new XElement("wPath", textBox4.Text));
+                        new XElement("wPath", textBox4.Text),
+                        new XElement("Args", textBox5.Text.Trim()));
                     doc.Root.Add(Realm);
 
                     doc.Save(Settings.Default["xml_filename"].ToString());
@@ -105,27 +109,26 @@ namespace WoW_Realmlister_v3
                     XmlDocument doc = new XmlDocument();
                     doc.Load(Settings.Default["xml_filename"].ToString());
 
-                    string namepath = "ServerInfo/Realm[Name='" + this.name + "']";
-                    string realmlistaddress = "ServerInfo/Realm[Realmlist='" + this.realmlist + "']";
-                    string realmlistpath = "ServerInfo/Realm[rPath='" + this.rpath + "']";
-                    string woexepath = "ServerInfo/Realm[wPath='" + this.wpath + "']";
+                    //- Find the realm being edited by its original name
+                    XmlNode realmNode = null;
+                    foreach (XmlNode node in doc.SelectNodes("ServerInfo/Realm"))
+                    {
+                        XmlNode nameNode = node.SelectSingleNode("Name");
+                        if (nameNode != null && nameNode.InnerText == this.name)
+                        {
+                            realmNode = node;
+                            break;
+                        }
+                    }
 
-                    XmlNode _name = doc.SelectSingleNode(namepath);
-                    XmlNode _realmlistaddress = _name.FirstChild.NextSibling;
-                    XmlNode _realmlistpath = _realmlistaddress.NextSibling;
-                    XmlNode _wowexepath = doc.SelectSingleNode(woexepath);
+                    if (realmNode == null)
+                        throw new Exception("Realm not found: " + this.name);
 
-                    if (textBox1.Text != _name.FirstChild.InnerText)
-                        _name.FirstChild.InnerText = textBox1.Text;
-
-                    if (textBox2.Text != _realmlistaddress.InnerText)
-                        _realmlistaddress.InnerText = textBox2.Text;
-
-                    if (textBox3.Text != _realmlistpath.InnerText)
-                        _realmlistpath.InnerText = textBox3.Text;
-
-                    if (textBox4.Text != _wowexepath.LastChild.InnerText)
-                        _wowexepath.LastChild.InnerText = textBox4.Text;
+                    SetChildText(doc, realmNode, "Name", textBox1.Text);
+                    SetChildText(doc, realmNode, "Realmlist", textBox2.Text);
+                    SetChildText(doc, realmNode, "rPath", textBox3.Text);
+                    SetChildText(doc, realmNode, "wPath", textBox4.Text);
+                    SetChildText(doc, realmNode, "Args", textBox5.Text.Trim());
 
                     doc.Save(Settings.Default["xml_filename"].ToString());
                 }
@@ -138,9 +141,24 @@ namespace WoW_Realmlister_v3
             this.Close();
         }
 
+        //! Updates the text of a child element, adding the element when missing
+        //! (so <Args> is created for realms saved by older versions).
+        private static void SetChildText(XmlDocument doc, XmlNode parent, string childName, string value)
+        {
+            XmlNode child = parent.SelectSingleNode(childName);
+            if (child == null)
+            {
+                child = doc.CreateElement(childName);
+                parent.AppendChild(child);
+            }
+            if (child.InnerText != value)
+                child.InnerText = value;
+        }
+
         private string name;
         private string realmlist;
         private string rpath;
         private string wpath;
+        private string args;
     }
 }

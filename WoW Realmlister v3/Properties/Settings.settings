@@ -18,7 +18,7 @@
       <Value Profile="(Default)">https://github.com/KarazhanSucks/Realmlister-v3/releases</Value>
     </Setting>
     <Setting Name="app_version" Type="System.Int32" Scope="Application">
-      <Value Profile="(Default)">304</Value>
+      <Value Profile="(Default)">305</Value>
     </Setting>
     <Setting Name="auto_account_login" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>

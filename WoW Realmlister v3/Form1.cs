@@ -131,18 +131,6 @@ namespace WoW_Realmlister_v3
                 XmlDocument doc = new XmlDocument();
                 doc.Load(Settings.Default["xml_filename"].ToString());
 
-                // Node Lists
-                XmlNodeList RealmNameNodes = doc.SelectNodes("ServerInfo/Realm/Name");
-                XmlNodeList RealmlistNodes = doc.SelectNodes("ServerInfo/Realm/Realmlist");
-                XmlNodeList RealmlistPathNodes = doc.SelectNodes("ServerInfo/Realm/rPath");
-                XmlNodeList WoWExePathNodes = doc.SelectNodes("ServerInfo/Realm/wPath");
-
-                // String Lists
-                List<string> RealmNames = new List<string>();
-                List<string> RealmlistAddresses = new List<string>();
-                List<string> RealmlistPaths = new List<string>();
-                List<string> WoWExePaths = new List<string>();
-
                 if (RealmlistAddressDataList.Count > 0)
                     RealmlistAddressDataList.Clear();
 
@@ -152,47 +140,31 @@ namespace WoW_Realmlister_v3
                 if (WoWExePathDataList.Count > 0)
                     WoWExePathDataList.Clear();
 
-                //- Realmlist Addresses id:1
-                foreach (XmlNode temp_realmlist1 in RealmlistNodes)
+                if (WoWArgsDataList.Count > 0)
+                    WoWArgsDataList.Clear();
+
+                //- Read each Realm node as a unit so optional elements (like Args)
+                //- never shift the index-based pairing with other realms.
+                foreach (XmlNode RealmNode in doc.SelectNodes("ServerInfo/Realm"))
                 {
-                    RealmlistAddresses.Add(temp_realmlist1.InnerText);
-                }
-                //- Realmlist Paths id:2
-                foreach (XmlNode temp_realmlist2 in RealmlistPathNodes)
-                {
-                    RealmlistPaths.Add(temp_realmlist2.InnerText);
-                }
-                //- WoW Exe Paths id:3
-                foreach (XmlNode temp_realmlist3 in WoWExePathNodes)
-                {
-                    WoWExePaths.Add(temp_realmlist3.InnerText);
-                }
-                //- Realm Names id:1
-                foreach (XmlNode Realm in RealmNameNodes)
-                {
-                    RealmNames.Add(Realm.InnerText);
-                }
-                //- Realm Names & Realmlist Addresses id:1
-                for (int i = 0; i < RealmNames.Count(); i++)
-                {
-                    try { RealmlistAddressDataList.Add(RealmNames[i], RealmlistAddresses[i]); }
+                    string RealmName = GetChildText(RealmNode, "Name");
+                    if (String.IsNullOrEmpty(RealmName))
+                        continue;
+
+                    try { RealmlistAddressDataList.Add(RealmName, GetChildText(RealmNode, "Realmlist")); }
                     catch (ArgumentException) { }
-                }
-                //- Realm Names & Realmlist Paths id:2
-                for (int i = 0; i < RealmlistPaths.Count(); i++)
-                {
-                    try { RealmlistPathDataList.Add(RealmNames[i], RealmlistPaths[i]); }
+
+                    try { RealmlistPathDataList.Add(RealmName, GetChildText(RealmNode, "rPath")); }
                     catch (ArgumentException) { }
-                }
-                //- Realm Names & WoW Exe Paths id:3
-                for (int i = 0; i < WoWExePaths.Count(); i++)
-                {
-                    try { WoWExePathDataList.Add(RealmNames[i], WoWExePaths[i]); }
+
+                    try { WoWExePathDataList.Add(RealmName, GetChildText(RealmNode, "wPath")); }
+                    catch (ArgumentException) { }
+
+                    try { WoWArgsDataList.Add(RealmName, GetChildText(RealmNode, "Args")); }
                     catch (ArgumentException) { }
                 }
 
-                //if (listBox1.Items.Count > 0)
-                    listBox1.Items.Clear();
+                listBox1.Items.Clear();
 
                 // Realmlist Addresses Data List add to listbox1
                 foreach (KeyValuePair<string, string> entry in RealmlistAddressDataList)
@@ -209,6 +181,14 @@ namespace WoW_Realmlister_v3
                 CreateDefaultXMLConfFile();
                 MessageBox.Show(ex.ToString());
             }
+        }
+
+        //! Returns the text of a direct child element, or "" when the element is
+        //! missing (e.g. Args on configs created by older versions).
+        private static string GetChildText(XmlNode parent, string childName)
+        {
+            XmlNode child = parent.SelectSingleNode(childName);
+            return child != null ? child.InnerText : String.Empty;
         }
 
         public void CreateDefaultXMLConfFile()
@@ -287,7 +267,15 @@ namespace WoW_Realmlister_v3
                         Directory.Delete(cacheDirectory, true);
                 }
 
-                Process process = Process.Start(WoWExePathDataList[listBox1.SelectedItem.ToString()]);
+                string selectedRealm = listBox1.SelectedItem.ToString();
+                string clientExePath = WoWExePathDataList[selectedRealm];
+                string clientArgs = WoWArgsDataList.ContainsKey(selectedRealm) ? WoWArgsDataList[selectedRealm].Trim() : String.Empty;
+
+                //! When Args are configured (e.g. "-vulkan -windowed"), pass them on the
+                //! client's command line. Empty args keep the original launch behavior.
+                Process process = String.IsNullOrEmpty(clientArgs)
+                    ? Process.Start(clientExePath)
+                    : Process.Start(clientExePath, clientArgs);
 
                 string accountName = comboBox1.Text.ToString();
                 Thread.Sleep(600);
@@ -439,7 +427,10 @@ namespace WoW_Realmlister_v3
                 Form2 form2 = new Form2(listBox1.SelectedItem.ToString(),
                     RealmlistAddressDataList[listBox1.SelectedItem.ToString()],
                     RealmlistPathDataList[listBox1.SelectedItem.ToString()],
-                    WoWExePathDataList[listBox1.SelectedItem.ToString()]);
+                    WoWExePathDataList[listBox1.SelectedItem.ToString()],
+                    WoWArgsDataList.ContainsKey(listBox1.SelectedItem.ToString())
+                        ? WoWArgsDataList[listBox1.SelectedItem.ToString()]
+                        : String.Empty);
 
                 form2.ShowDialog();
                 LoadXMLToListbox();
@@ -460,6 +451,9 @@ namespace WoW_Realmlister_v3
 
         // this store structure Realm Name, Wow.exe path
         private Dictionary<string, string> WoWExePathDataList = new Dictionary<string, string>();
+
+        // this store structure Realm Name, client launch arguments (e.g. "-vulkan")
+        private Dictionary<string, string> WoWArgsDataList = new Dictionary<string, string>();
 
         // this store structure Account Name, Account Password
         private Dictionary<string, string> AccountsDataList = new Dictionary<string, string>();

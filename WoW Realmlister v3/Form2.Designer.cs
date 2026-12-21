@@ -33,10 +33,12 @@
             this.pictureBox2 = new System.Windows.Forms.PictureBox();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.textBox4 = new Theme.MephobiaTextBox();
+            this.textBox5 = new Theme.MephobiaTextBox();
             this.textBox3 = new Theme.MephobiaTextBox();
             this.textBox2 = new Theme.MephobiaTextBox();
             this.textBox1 = new Theme.MephobiaTextBox();
             this.label4 = new System.Windows.Forms.Label();
+            this.label5 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
@@ -55,10 +57,12 @@
             this.mephobiaTheme1.Controls.Add(this.pictureBox2);
             this.mephobiaTheme1.Controls.Add(this.pictureBox1);
             this.mephobiaTheme1.Controls.Add(this.textBox4);
+            this.mephobiaTheme1.Controls.Add(this.textBox5);
             this.mephobiaTheme1.Controls.Add(this.textBox3);
             this.mephobiaTheme1.Controls.Add(this.textBox2);
             this.mephobiaTheme1.Controls.Add(this.textBox1);
             this.mephobiaTheme1.Controls.Add(this.label4);
+            this.mephobiaTheme1.Controls.Add(this.label5);
             this.mephobiaTheme1.Controls.Add(this.label3);
             this.mephobiaTheme1.Controls.Add(this.label2);
             this.mephobiaTheme1.Controls.Add(this.label1);
@@ -74,7 +78,7 @@
             this.mephobiaTheme1.NoRounding = false;
             this.mephobiaTheme1.ShowIcon = false;
             this.mephobiaTheme1.Sizable = false;
-            this.mephobiaTheme1.Size = new System.Drawing.Size(340, 218);
+            this.mephobiaTheme1.Size = new System.Drawing.Size(340, 252);
             this.mephobiaTheme1.SmartBounds = true;
             this.mephobiaTheme1.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.mephobiaTheme1.TabIndex = 0;
@@ -87,7 +91,7 @@
             this.button3.Customization = "KCgo/xQUFP+qqqr/";
             this.button3.Font = new System.Drawing.Font("Verdana", 8F);
             this.button3.Image = null;
-            this.button3.Location = new System.Drawing.Point(103, 183);
+            this.button3.Location = new System.Drawing.Point(103, 217);
             this.button3.Name = "button3";
             this.button3.NoRounding = false;
             this.button3.Size = new System.Drawing.Size(129, 23);
@@ -141,6 +145,34 @@
             this.textBox4.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
             this.textBox4.Transparent = false;
             this.textBox4.UseSystemPasswordChar = false;
+            // 
+            // textBox5
+            // 
+            this.textBox5.Customization = "qqqq/xYWFv8AAAD/";
+            this.textBox5.Font = new System.Drawing.Font("Verdana", 8F);
+            this.textBox5.Image = null;
+            this.textBox5.Location = new System.Drawing.Point(108, 181);
+            this.textBox5.MaxLength = 32767;
+            this.textBox5.Multiline = false;
+            this.textBox5.Name = "textBox5";
+            this.textBox5.NoRounding = false;
+            this.textBox5.PasswordChar = "\0";
+            this.textBox5.ReadOnly = false;
+            this.textBox5.Size = new System.Drawing.Size(220, 28);
+            this.textBox5.TabIndex = 13;
+            this.textBox5.TextAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.textBox5.Transparent = false;
+            this.textBox5.UseSystemPasswordChar = false;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(170)))), ((int)(((byte)(170)))), ((int)(((byte)(170)))));
+            this.label5.Location = new System.Drawing.Point(24, 185);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(69, 20);
+            this.label5.TabIndex = 14;
+            this.label5.Text = "Client Args:";
             // 
             // textBox3
             // 
@@ -244,7 +276,7 @@
             this.mephobiaButton1.Customization = "KCgo/xQUFP+qqqr/";
             this.mephobiaButton1.Font = new System.Drawing.Font("Verdana", 8F);
             this.mephobiaButton1.Image = null;
-            this.mephobiaButton1.Location = new System.Drawing.Point(103, 183);
+            this.mephobiaButton1.Location = new System.Drawing.Point(103, 217);
             this.mephobiaButton1.Name = "mephobiaButton1";
             this.mephobiaButton1.NoRounding = false;
             this.mephobiaButton1.Size = new System.Drawing.Size(129, 23);
@@ -258,7 +290,7 @@
             this.cancelButton.Customization = "KCgo/xQUFP+qqqr/";
             this.cancelButton.Font = new System.Drawing.Font("Verdana", 8F);
             this.cancelButton.Image = null;
-            this.cancelButton.Location = new System.Drawing.Point(238, 183);
+            this.cancelButton.Location = new System.Drawing.Point(238, 217);
             this.cancelButton.Name = "cancelButton";
             this.cancelButton.NoRounding = false;
             this.cancelButton.Size = new System.Drawing.Size(85, 23);
@@ -271,7 +303,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(340, 218);
+            this.ClientSize = new System.Drawing.Size(340, 252);
             this.ControlBox = false;
             this.Controls.Add(this.mephobiaTheme1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -298,10 +330,12 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label label5;
         private Theme.MephobiaTextBox textBox1;
         private Theme.MephobiaTextBox textBox2;
         private Theme.MephobiaTextBox textBox3;
         private Theme.MephobiaTextBox textBox4;
+        private Theme.MephobiaTextBox textBox5;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.PictureBox pictureBox2;
         private Theme.MephobiaButton button3;

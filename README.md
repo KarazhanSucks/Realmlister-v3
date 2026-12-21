@@ -28,6 +28,8 @@ versions: <= 4.3.4 (Cataclysm).
 - Add, edit and delete realms from a simple list.
 - One-click **Let's Play**: writes `Set realmlist <address>` to the selected
   realm's `realmlist.wtf` and starts the configured game client.
+- Optional **Client Args** per realm (e.g. `-vulkan`), passed to the configured
+  client executable on its command line at launch.
 - Optional **Clear cache**: deletes the `Cache` folder next to the configured
   client executable before launching.
 - Optional **Auto account login**: stores accounts (passwords Base64-encoded in
@@ -58,6 +60,7 @@ application on first run:
     <Realmlist>127.0.0.1</Realmlist>
     <rPath>C:\wow\realmlist.wtf</rPath>
     <wPath>C:\wow\Wow.exe</wPath>
+    <Args>-vulkan</Args>
   </Realm>
   <Account>
     <Username>Test</Username>
@@ -65,6 +68,12 @@ application on first run:
   </Account>
 </ServerInfo>
 ```
+
+`<Args>` is optional and holds raw command-line arguments for that realm's
+client executable (for example `-vulkan` or `-vulkan -windowed`). Configurations
+created by older versions do not have it, in which case the client is launched
+without arguments as before. It can be edited in the Add/Edit Realm dialog
+(`Client Args` field).
 
 ### Building
 
@@ -105,6 +114,12 @@ The application version is stored in three places and must be kept in sync:
 The numeric version format is `XYZ` for `X.Y.Z` (for example `302` = 3.0.2).
 
 ### Changelog
+
+#### v3.0.5
+
+- Added optional per-realm client launch arguments (`<Args>` in `wrs_config.xml`,
+  `Client Args` field in the Add/Edit Realm dialog), e.g. `-vulkan`, passed to
+  the configured client executable on launch.
 
 #### v3.0.4
 
