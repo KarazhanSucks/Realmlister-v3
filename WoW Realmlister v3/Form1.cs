@@ -37,6 +37,7 @@ namespace WoW_Realmlister_v3
         private const uint WM_CHAR = 0x0102;
         private const int VK_RETURN = 0x0D;
         private const int VK_TAB = 0x09;
+        private const int VK_SHIFT = 0x10;
 
         [DllImport("user32.dll")]
         private static extern IntPtr SendMessage(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
@@ -302,29 +303,49 @@ namespace WoW_Realmlister_v3
 
                             while (!process.WaitForInputIdle()) ;
 
+                            //! Wait until the game has actually created its main window
+                            IntPtr wowHandle = IntPtr.Zero;
+                            for (int waited = 0; wowHandle == IntPtr.Zero && waited < 15000; waited += 100)
+                            {
+                                Thread.Sleep(100);
+                                process.Refresh();
+                                wowHandle = process.MainWindowHandle;
+                            }
+
+                            if (wowHandle == IntPtr.Zero)
+                            {
+                                Thread.CurrentThread.Abort();
+                            }
+
                             Thread.Sleep(2000);
+
+                            //! Send a harmless key first: the very first key after the login
+                            //! screen appears can be swallowed while the login UI initializes
+                            SendMessage(wowHandle, WM_KEYDOWN, new IntPtr(VK_SHIFT), IntPtr.Zero);
+                            SendMessage(wowHandle, WM_KEYUP, new IntPtr(VK_SHIFT), IntPtr.Zero);
+                            Thread.Sleep(150);
 
                             foreach (char accNameLetter in accountName)
                             {
-                                SendMessage(process.MainWindowHandle, WM_CHAR, new IntPtr(accNameLetter), IntPtr.Zero);
+                                SendMessage(wowHandle, WM_CHAR, new IntPtr(accNameLetter), IntPtr.Zero);
                                 Thread.Sleep(30);
                             }
 
                             //! Switch to password field
                             if (!String.IsNullOrWhiteSpace(MyFunctions.base64Decode(AccountsDataList[comboBox1.SelectedItem.ToString()])))
                             {
-                                SendMessage(process.MainWindowHandle, WM_KEYUP, new IntPtr(VK_TAB), IntPtr.Zero);
-                                SendMessage(process.MainWindowHandle, WM_KEYDOWN, new IntPtr(VK_TAB), IntPtr.Zero);
+                                SendMessage(wowHandle, WM_KEYDOWN, new IntPtr(VK_TAB), IntPtr.Zero);
+                                SendMessage(wowHandle, WM_KEYUP, new IntPtr(VK_TAB), IntPtr.Zero);
 
                                 foreach (char accPassLetter in MyFunctions.base64Decode(AccountsDataList[comboBox1.SelectedItem.ToString()]))
                                 {
-                                    SendMessage(process.MainWindowHandle, WM_CHAR, new IntPtr(accPassLetter), IntPtr.Zero);
+                                    SendMessage(wowHandle, WM_CHAR, new IntPtr(accPassLetter), IntPtr.Zero);
                                     Thread.Sleep(30);
                                 }
 
                                 //! Login to account
-                                SendMessage(process.MainWindowHandle, WM_KEYUP, new IntPtr(VK_RETURN), IntPtr.Zero);
-                                SendMessage(process.MainWindowHandle, WM_KEYDOWN, new IntPtr(VK_RETURN), IntPtr.Zero);
+                                SendMessage(wowHandle, WM_KEYDOWN, new IntPtr(VK_RETURN), IntPtr.Zero);
+                                SendMessage(wowHandle, WM_KEYUP, new IntPtr(VK_RETURN), IntPtr.Zero);
 
                                 //! Login to char (disabled atm, will be used in next feature)
                                 //if (Settings.Default.LoginToChar)

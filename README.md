@@ -32,7 +32,9 @@ versions: <= 4.3.4 (Cataclysm).
   client executable before launching.
 - Optional **Auto account login**: stores accounts (passwords Base64-encoded in
   `wrs_config.xml`) and types the selected account's credentials into the game
-  login screen after launch.
+  login screen after launch. The login automation waits for the client window to
+  be ready and sends a harmless warm-up key before typing, so the first
+  character of the account name is not lost while the login UI initializes.
 - Update check against the version published in `VERSION.txt`.
 
 ### Client executable names
@@ -101,6 +103,16 @@ The application version is stored in three places and must be kept in sync:
   `WoW Realmlister v3\Properties\AssemblyInfo.cs`
 
 The numeric version format is `XYZ` for `X.Y.Z` (for example `302` = 3.0.2).
+
+### Changelog
+
+#### v3.0.3
+
+- Fixed auto account login occasionally dropping the first character of the
+  account name by waiting for the game window to exist and priming the login UI
+  before typing.
+- Corrected key event ordering (`WM_KEYDOWN` before `WM_KEYUP`) for Tab and
+  Enter.
 
 ### Website
 

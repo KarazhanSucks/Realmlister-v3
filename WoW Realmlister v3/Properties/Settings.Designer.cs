@@ -73,7 +73,7 @@ namespace WoW_Realmlister_v3.Properties {
         
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("302")]
+        [global::System.Configuration.DefaultSettingValueAttribute("303")]
         public int app_version {
             get {
                 return ((int)(this["app_version"]));
